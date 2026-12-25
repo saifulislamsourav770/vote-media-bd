@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ভোট মিডিয়া BD — প্রার্থীর প্রচারণা, এখন মোবাইলেই</title>
+<meta name="description" content="ইউনিয়ন পরিষদ প্রার্থীদের জন্য ভিডিও, পোস্টার, গান, ফেসবুক প্রচারণা ও আসন যাচাই। প্রার্থীর প্রচারণা, এখন মোবাইলেই।">
+<meta name="theme-color" content="#073b3a">
+<meta property="og:title" content="ভোট মিডিয়া BD">
+<meta property="og:description" content="প্রার্থীর প্রচারণা, এখন মোবাইলেই — আসন যাচাই, প্যাকেজ ও ফ্রি টুলস।">
+<meta property="og:type" content="website">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23073b3a'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23f5c542' font-family='sans-serif' font-weight='bold'%3Eভ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--ink:#10201e;--teal:#073b3a;--teal2:#0b5c57;--gold:#f5c542;--cream:#fff8e6;--bg:#f4f7f5;--card:#fff;--mut:#5c6b68;--green:#dff3e4;--amber:#fff0c2;--dark:#222}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--teal2)} .wrap{max-width:1120px;margin:auto;padding:0 16px}
+.top{background:#052e2d;color:#fff;font-size:.92rem}.top .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.96);border-bottom:1px solid #dde6e2;backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;color:var(--teal);text-decoration:none}
+.logo-badge{width:44px;height:44px;border-radius:13px;background:var(--teal);color:var(--gold);display:grid;place-items:center;font-size:1.5rem}
+.navlinks{display:flex;gap:14px;flex-wrap:wrap}.navlinks a{text-decoration:none;color:var(--ink);font-weight:600}
+.btn{display:inline-block;border:0;border-radius:999px;padding:11px 18px;background:var(--gold);color:#231a00;font-weight:800;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn.teal{background:var(--teal2);color:#fff}.btn.ghost{background:#fff;border:2px solid var(--teal2);color:var(--teal2)}
+.hero{background:radial-gradient(circle at 85% 10%,#14665f 0,#073b3a 48%,#042625 100%);color:#fff;padding:54px 0 44px}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.18;margin:.2em 0}.hero .tag{color:var(--gold);font-weight:800;font-size:1.15rem}
+.hero p{max-width:720px;color:#e8f3f1}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+.panel{background:#fff;color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 18px 45px rgba(0,0,0,.22)}
+.searchrow{display:flex;gap:8px}.searchrow input{flex:1;padding:13px 14px;border:2px solid #cfe0da;border-radius:14px;font:inherit;min-width:0}
+.suggest{border:1px solid #e0e9e5;border-radius:14px;overflow:hidden;margin-top:8px}.suggest button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #edf2f0;padding:11px 14px;font:inherit;cursor:pointer}.suggest button:hover{background:var(--cream)}
+.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.seat{border:2px solid #bfe3cc;background:var(--green);border-radius:15px;padding:11px 8px;font:inherit;font-weight:700;cursor:pointer;text-align:center}.seat small{display:block;font-weight:600}.seat.wide{grid-column:1/-1}.seat.discussion{background:var(--amber);border-color:#ecd27a}.seat.booked{background:var(--dark);color:#fff;border-color:var(--dark)}.seat.selected{outline:3px solid var(--gold)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.92rem}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px}
+section{padding:52px 0}h2{font-size:clamp(1.55rem,4vw,2.3rem);line-height:1.3;margin:0 0 10px;color:var(--teal)}.sub{color:var(--mut);max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--card);border:1px solid #e1eae6;border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(7,59,58,.06)}
+.card h3{margin-top:0;color:var(--teal)}.icon{font-size:1.8rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:2px solid var(--teal2);background:#fff;color:var(--teal2);border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer}.tab.active{background:var(--teal2);color:#fff}
+.price-note{font-weight:800;color:#8a6100;background:var(--cream);border-radius:12px;padding:10px 12px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}th,td{padding:11px;border-bottom:1px solid #e6eeea;text-align:left}th{background:var(--teal);color:#fff}.tablewrap{overflow-x:auto;border-radius:16px}
+#map{height:460px;border-radius:22px;z-index:1;border:1px solid #d8e4df}
+.tool input,.tool select,.tool textarea,.wizard input,.wizard select,.wizard textarea{width:100%;padding:11px 12px;border:2px solid #d5e2dd;border-radius:12px;font:inherit;margin:5px 0 12px}
+.output{background:#f7faf8;border:1px dashed #9fc4b8;border-radius:14px;padding:14px;white-space:pre-wrap;word-break:break-word}
+details{background:#fff;border:1px solid #e1eae6;border-radius:16px;padding:15px 18px;margin:10px 0}summary{font-weight:800;cursor:pointer;color:var(--teal)}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.count{background:var(--teal);color:#fff;border-radius:20px;padding:20px}.count b{font-size:2rem;color:var(--gold);display:block;line-height:1.2}
+.wizard{display:grid;grid-template-columns:1fr 1fr;gap:18px}.steps{display:flex;gap:8px;flex-wrap:wrap}.step{background:var(--cream);border-radius:999px;padding:7px 12px;font-weight:700}
+footer{background:#052e2d;color:#dcebe8;padding:38px 0}footer a{color:var(--gold)}
+.floating{position:fixed;right:14px;bottom:14px;z-index:1001;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+@media(max-width:820px){.hero-grid,.wizard{grid-template-columns:1fr}.grid,.counts{grid-template-columns:1fr}.navlinks{display:none}.seats{grid-template-columns:repeat(2,1fr)}#map{height:380px}}
+@media print{header,.floating,.no-print{display:none}body{background:#fff}section{padding:18px 0}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>ইউনিয়ন পরিষদ নির্বাচনী প্রচারণা সেবা</span><span id="todayLine">নরসিংদী সদর • শিবপুর • বেলাব</span></div></div>
+<header><div class="wrap nav">
+<a class="logo" href="#home"><span class="logo-badge">ভ</span>ভোট মিডিয়া BD</a>
+<nav class="navlinks"><a href="#seat">আসন যাচাই</a><a href="#mapsec">ম্যাপ</a><a href="#packages">প্যাকেজ</a><a href="#demo">ডেমো</a><a href="#tools">ফ্রি টুলস</a><a href="#faq">প্রশ্নোত্তর</a></nav>
+<a class="btn" href="https://m.me/61597191017726" target="_blank" rel="noopener">ইনবক্স করুন</a>
+</div></header>
+
+<main id="home">
+<div class="hero"><div class="wrap hero-grid">
+<div>
+<div class="tag">প্রার্থীর প্রচারণা, এখন মোবাইলেই</div>
+<h1>আপনার আসন খালি আছে কি না, আগে দেখে নিন</h1>
+<p>ভিডিও, ডিজিটাল পোস্টার, নির্বাচনী গান, ফেসবুক পেজ ও ওয়ার্ডকেন্দ্রিক প্রচারণা—এক জায়গায় গোছানো সেবা। এক ইউনিয়নে প্রতিদ্বন্দ্বী দুই প্রার্থীর কাজ আমরা নিই না।</p>
+<p><a class="btn" href="#seat">আসন যাচাই করুন</a> <a class="btn ghost" href="#packages">প্যাকেজ দেখুন</a></p>
+<div class="counts" style="grid-template-columns:repeat(3,1fr)">
+<div class="count"><b>৩১</b>ফোকাস ইউনিয়ন</div><div class="count"><b>১৩</b>আসন প্রতি ইউনিয়নে</div><div class="count"><b>০</b>ভুয়া বুকিং দাবি</div>
+</div>
+</div>
+<div class="panel" id="seat">
+<h2 style="font-size:1.5rem">আসন যাচাই</h2>
+<p class="sub">ইউনিয়নের নাম বাংলায় বা ইংরেজিতে লিখুন। যেমন: পুটিয়া / Putia</p>
+<div class="searchrow"><input id="unionSearch" type="search" placeholder="ইউনিয়নের নাম লিখুন" autocomplete="off"><button class="btn teal" id="searchBtn">দেখুন</button></div>
+<div id="suggestions" class="suggest" hidden></div>
+<div id="seatResult" style="margin-top:16px"></div>
+<p class="legend"><span><i class="dot" style="background:#8fd0a4"></i> খালি</span><span><i class="dot" style="background:#f5c542"></i> আলোচনাধীন</span><span><i class="dot" style="background:#222"></i> বুকড</span></p>
+<p><small>সর্বশেষ হালনাগাদ: <b id="updatedAt">২৬ ডিসেম্বর ২০২৬</b>। বর্তমানে তালিকাভুক্ত সব আসন খালি; কোনো বুকিং হলে এখানে হালনাগাদ করা হবে।</small></p>
+</div>
+</div></div>
+
+<section><div class="wrap">
+<h2>ভোটের দিন পর্যন্ত প্রস্তুতি</h2><p class="sub">পর্যায়ের তারিখ নির্বাচন কমিশনের ঘোষণা অনুযায়ী বদলাতে পারে। চূড়ান্ত তথ্যের জন্য কমিশনের বিজ্ঞপ্তি দেখুন।</p>
+<div class="counts">
+<div class="count"><span>নরসিংদী সদর — প্রথম ধাপ</span><b id="cd1">—</b><span>২১ জানুয়ারি ২০২৭</span></div>
+<div class="count"><span>বেলাব — তৃতীয় ধাপ (সম্ভাব্য)</span><b id="cd2">—</b><span>২৯ এপ্রিল ২০২৭</span></div>
+<div class="count"><span>শিবপুর — চতুর্থ ধাপ (সম্ভাব্য)</span><b id="cd3">—</b><span>১৩ মে ২০২৭</span></div>
+</div></div></section>
+
+<section id="services"><div class="wrap">
+<h2>আমাদের সেবা</h2><p class="sub">প্রার্থীর আসল ছবি অপরিবর্তিত রেখে পেশাদার ডিজাইন। ডিপফেক বা ফেস-সোয়াপ নয়।</p>
+<div class="grid">
+<div class="card"><div class="icon">🎬</div><h3>প্রচারণা ভিডিও</h3><p>পরিচিতি, উন্নয়ন পরিকল্পনা, গণসংযোগ ও মার্কা প্রচারের ছোট ভিডিও।</p></div>
+<div class="card"><div class="icon">🖼️</div><h3>ডিজিটাল পোস্টার</h3><p>ফেসবুক ও হোয়াটসঅ্যাপের জন্য রঙিন পোস্টার; ছাপার জন্য আচরণবিধি অনুযায়ী আলাদা সংস্করণ।</p></div>
+<div class="card"><div class="icon">🎵</div><h3>নির্বাচনী গান</h3><p>নাম ও মার্কা দিয়ে গান এবং গানের ভিডিও তৈরির ব্যবস্থা।</p></div>
+<div class="card"><div class="icon">📱</div><h3>ফেসবুক পেজ সাজানো</h3><p>পেজ, প্রোফাইল, কভার, পোস্ট পরিকল্পনা ও মন্তব্য সামলানোর সহায়তা।</p></div>
+<div class="card"><div class="icon">🎯</div><h3>ওয়ার্ডকেন্দ্রিক বুস্টিং</h3><p>পুরো জেলায় নয়—প্রার্থীর নিজের ওয়ার্ড/ইউনিয়নকেন্দ্রিক এলাকায় ১৮+ বয়সীদের কাছে পৌঁছানোর পরিকল্পনা।</p></div>
+<div class="card"><div class="icon">📰</div><h3>সংবাদ প্রতিবেদন</h3><p>The Daily Voice-এ বিজ্ঞাপন হিসেবে চিহ্নিত প্রতিবেদনের সুযোগ প্যাকেজ অনুযায়ী।</p></div>
+<div class="card"><div class="icon">📩</div><h3>SMS ও অটো-কল</h3><p>শুধু প্রার্থীর নিজের সংগ্রহ করা নম্বরে; কেনা ডেটাবেস নয়। খরচ নির্বাচনি ব্যয়ে হিসাব রাখতে হবে।</p></div>
+<div class="card"><div class="icon">🧾</div><h3>ব্যানার, লিফলেট, ফেস্টুন</h3><p>প্রতীক বরাদ্দের পর আচরণবিধি মেনে ডিজাইন ও ছাপার ব্যবস্থা।</p></div>
+<div class="card"><div class="icon">🗂️</div><h3>প্রার্থী প্রোফাইল ও QR</h3><p>ইশতেহার, পরিচিতি পাতা, QR কোড ও ভোটার স্লিপ ডিজাইন।</p></div>
+</div>
+<div class="card" style="margin-top:16px;border-left:6px solid var(--gold)">
+<h3>বুস্টিং নিয়ে সৎ কথা</h3>
+<p>Meta-র লোকেশন টার্গেটিং এলাকা/ব্যাসার্ধভিত্তিক; ওয়ার্ডের সীমানা হুবহু ধরে প্রতিটি ভোটারের কাছে পৌঁছানোর গ্যারান্টি কেউ দিতে পারে না। রাজনৈতিক বিজ্ঞাপন প্রার্থীর নিজের অনুমোদিত অ্যাকাউন্ট থেকে, “Paid for by” উল্লেখসহ চলবে এবং খরচের হিসাব রাখা হবে।</p>
+</div>
+</div></section>
+
+<section id="mapsec" style="background:#fff"><div class="wrap">
+<h2>এলাকার ম্যাপ</h2><p class="sub">নরসিংদী সদর, শিবপুর ও বেলাব উপজেলার আনুমানিক কেন্দ্রবিন্দু দেখানো হয়েছে। বৃত্তটি আনুমানিক এলাকা, ইউনিয়নের সরকারি সীমানা নয়। পিনে চাপ দিয়ে আসন যাচাই খুলুন।</p>
+<div id="map" aria-label="নরসিংদীর ম্যাপ"></div>
+<p><small>ম্যাপ তথ্য: © OpenStreetMap contributors</small></p>
+</div></section>
+
+<section id="packages"><div class="wrap">
+<h2>প্যাকেজ</h2><p class="sub">পদ অনুযায়ী প্যাকেজ বেছে নিন। সব প্যাকেজেই দাম ও বিস্তারিত ইনবক্সে জানানো হয়—জনসমক্ষে দাম প্রকাশ করা হয় না।</p>
+<div class="tabs" role="tablist">
+<button class="tab active" data-post="chairman">চেয়ারম্যান</button>
+<button class="tab" data-post="member">মেম্বার</button>
+<button class="tab" data-post="reserved">সংরক্ষিত মহিলা</button>
+</div>
+<div id="packageGrid" class="grid"></div>
+<h3 style="margin-top:34px">প্যাকেজ তুলনা</h3>
+<div class="tablewrap"><table id="compareTable"></table></div>
+<p class="sub">ছাপা পোস্টার নিষিদ্ধ থাকলে ডিজিটাল পোস্টার দেওয়া হবে। প্রতীক বরাদ্দের আগে প্রতীকসহ প্রচার করা হবে না। বিজয় বা নির্দিষ্ট সংখ্যক মানুষের কাছে পৌঁছানোর গ্যারান্টি দেওয়া হয় না।</p>
+</div></section>
+
+<section id="demo" style="background:#fff"><div class="wrap">
+<h2>ডেমো ও নমুনা কাজ</h2><p class="sub">নিচেরগুলো আমাদের নিজের প্রচারণা ভিডিও। কোনো প্রার্থীর ব্যক্তিগত নমুনা অনুমতি ছাড়া প্রকাশ করা হয় না।</p>
+<div class="grid">
+<div class="card"><h3>প্রোমো ভিডিও ১</h3><p>ভোট মিডিয়া BD পরিচিতি</p><a class="btn teal" target="_blank" rel="noopener" href="https://facebook.com/reel/1480140497127532/">ফেসবুকে দেখুন</a></div>
+<div class="card"><h3>প্রোমো ভিডিও ২</h3><p>মনোনয়ন ও প্রস্তুতি</p><a class="btn teal" target="_blank" rel="noopener" href="https://facebook.com/reel/29631612993168881/">ফেসবুকে দেখুন</a></div>
+<div class="card"><h3>প্রোমো ভিডিও ৩</h3><p>প্রার্থীর ডিজিটাল প্রচারণা</p><a class="btn teal" target="_blank" rel="noopener" href="https://facebook.com/reel/1957314845432159/">ফেসবুকে দেখুন</a></div>
+</div></div></section>
+
+<section id="tools"><div class="wrap">
+<h2>ফ্রি টুলস</h2><p class="sub">সব টুল আপনার ফোনেই চলে; তথ্য আমাদের কাছে পাঠানো হয় না।</p>
+<div class="grid">
+<div class="card tool"><h3>🧮 ব্যয়ের খাতা</h3>
+<label>খরচের বিবরণ<input id="expName" placeholder="যেমন: বুস্টিং"></label>
+<label>টাকা<input id="expAmt" type="number" min="0" placeholder="0"></label>
+<button class="btn teal" onclick="addExpense()">যোগ করুন</button> <button class="btn ghost" onclick="window.print()">ছাপুন</button>
+<div id="expOut" class="output" style="margin-top:12px"></div></div>
+
+<div class="card tool"><h3>🗳️ ভোটার স্লিপ লেখা</h3>
+<label>প্রার্থীর নাম<input id="slipName"></label><label>মার্কা<input id="slipSymbol"></label>
+<label>ভোটকেন্দ্র<input id="slipCenter"></label><label>ভোটার নম্বর<input id="slipNo"></label>
+<button class="btn teal" onclick="makeSlip()">স্লিপ বানান</button>
+<div id="slipOut" class="output" style="margin-top:12px"></div></div>
+
+<div class="card tool"><h3>🎯 জয়ের জন্য ভোট হিসাব</h3>
+<label>মোট ভোটার<input id="voteTotal" type="number" min="0"></label>
+<label>সম্ভাব্য উপস্থিতি %<input id="voteTurn" type="number" min="1" max="100" value="65"></label>
+<label>প্রতিদ্বন্দ্বী প্রার্থী সংখ্যা<input id="voteRivals" type="number" min="1" value="3"></label>
+<button class="btn teal" onclick="voteCalc()">হিসাব করুন</button>
+<div id="voteOut" class="output" style="margin-top:12px"></div></div>
+
+<div class="card tool"><h3>📝 স্লোগান ও পোস্ট লেখা</h3>
+<label>নাম<input id="sloganName"></label><label>মার্কা<input id="sloganSymbol"></label><label>এলাকা<input id="sloganArea"></label>
+<button class="btn teal" onclick="makeSlogan()">লেখা বানান</button>
+<div id="sloganOut" class="output" style="margin-top:12px"></div></div>
+
+<div class="card tool"><h3>🔳 QR কোড</h3>
+<label>লিংক বা লেখা<input id="qrText" placeholder="https://..."></label>
+<button class="btn teal" onclick="makeQR()">QR বানান</button>
+<div id="qrOut" style="margin-top:12px;text-align:center"></div></div>
+
+<div class="card tool"><h3>📅 দিনভিত্তিক পরিকল্পনা</h3>
+<label>ভোটের তারিখ<input id="planDate" type="date"></label>
+<button class="btn teal" onclick="makePlan()">পরিকল্পনা দেখুন</button>
+<div id="planOut" class="output" style="margin-top:12px"></div></div>
+</div>
+
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>✅ মনোনয়ন চেকলিস্ট</h3><ul><li>জাতীয় পরিচয়পত্রের কপি</li><li>ছবি ও প্রয়োজনীয় কাগজপত্র</li><li>সমর্থক/প্রস্তাবকের তথ্য</li><li>হলফনামা ও সম্পদের বিবরণী</li><li>জামানত ও রসিদ</li><li>রিটার্নিং অফিসারের নির্দেশনা যাচাই</li></ul><p><small>চূড়ান্ত তালিকার জন্য নির্বাচন কমিশন/রিটার্নিং অফিসারের বিজ্ঞপ্তি অনুসরণ করুন।</small></p></div>
+<div class="card"><h3>📐 ছাপার মাপ নির্দেশনা</h3><ul><li>ডিজিটাল পোস্টার: 1080×1350 px</li><li>ফেসবুক কভার: 1640×924 px</li><li>লিফলেট: A4/A5</li><li>ব্যানার: জায়গা মেপে ফুট হিসেবে</li><li>ছাপা উপকরণে প্রেসের নাম, ঠিকানা ও তারিখ রাখুন</li></ul><p><small>আচরণবিধির সর্বশেষ নির্দেশনা যাচাই করে ছাপুন।</small></p></div>
+<div class="card tool"><h3>📄 সোশ্যাল মিডিয়া তথ্যপত্র</h3>
+<label>প্রার্থীর নাম<input id="infoName"></label><label>পেজ/অ্যাকাউন্টের নাম<input id="infoPage"></label>
+<label>ই-মেইল<input id="infoEmail" type="email"></label>
+<button class="btn teal" onclick="makeInfoSheet()">তথ্যপত্র বানান</button>
+<div id="infoOut" class="output" style="margin-top:12px"></div></div>
+</div>
+
+<div class="card" style="margin-top:16px"><h3>সাধারণ প্রতীকের উদাহরণ</h3><p>মোটরসাইকেল • হাঁস • ফুটবল • তালা • মোরগ • আনারস • চশমা • কলম • বই • ঘড়ি</p><p><small>প্রতীক বরাদ্দের পরই নিজের প্রতীক ব্যবহার করুন। সম্পূর্ণ ও হালনাগাদ তালিকার জন্য নির্বাচন কমিশনের তথ্য দেখুন।</small></p></div>
+</div></section>
+
+<section id="enquiry" style="background:#fff"><div class="wrap">
+<h2>আসনের জন্য খোঁজ নিন</h2>
+<div class="steps"><span class="step">১. ইউনিয়ন বেছে নিন</span><span class="step">২. আসন বেছে নিন</span><span class="step">৩. ইনবক্সে পাঠান</span></div>
+<div class="wizard" style="margin-top:18px">
+<div class="card wizard">
+<label>আপনার নাম<input id="enqName" placeholder="নাম লিখুন"></label>
+<label>মোবাইল নম্বর<input id="enqPhone" placeholder="01XXXXXXXXX"></label>
+<label>প্যাকেজে আগ্রহ<select id="enqPackage"><option>এখনো ঠিক করিনি — কথা বলে ঠিক করব</option><option>শুরু প্যাকেজ</option><option>মান প্যাকেজ</option><option>প্রচার প্যাকেজ</option><option>পূর্ণাঙ্গ প্যাকেজ</option></select></label>
+<label>বার্তা<textarea id="enqMsg" rows="3" placeholder="আর কিছু জানাতে চাইলে লিখুন"></textarea></label>
+<button class="btn teal" onclick="buildEnquiry()">বার্তা তৈরি করুন</button>
+</div>
+<div class="card">
+<h3>আপনার বার্তা</h3><div id="enqOut" class="output">আগে ওপরে ইউনিয়ন ও আসন বেছে নিন।</div>
+<p><button class="btn ghost" onclick="copyEnquiry()">বার্তা কপি করুন</button>
+<a class="btn" target="_blank" rel="noopener" href="https://m.me/61597191017726">Messenger-এ পাঠান</a></p>
+<p><small>আসন নিশ্চিত হয় আলোচনা ও অগ্রিমের পর। “আলোচনাধীন” মানে এখনো বুকড নয়।</small></p>
+</div></div>
+</div></section>
+
+<section id="rules"><div class="wrap">
+<h2>আচরণবিধি ও আমাদের নিয়ম</h2>
+<div class="grid">
+<div class="card"><h3>প্রতীকের আগে প্রচার নয়</h3><p>আগে সব তৈরি রাখা যায়, কিন্তু প্রতীক বরাদ্দের আগে প্রতীকসহ প্রচার করা যাবে না।</p></div>
+<div class="card"><h3>ছাপা পোস্টারে সতর্কতা</h3><p>ছাপা পোস্টার নিষিদ্ধ থাকলে ডিজিটাল পোস্টার ব্যবহার হবে। ব্যানার/লিফলেটে নিয়ম অনুযায়ী তথ্য থাকবে।</p></div>
+<div class="card"><h3>এক আসনে একজন</h3><p>একই আসনে প্রতিদ্বন্দ্বী দুই প্রার্থীর কাজ নেওয়া হয় না। আগে নিশ্চিত করা প্রার্থীই অগ্রাধিকার পাবেন।</p></div>
+<div class="card"><h3>আসল ছবি, ভুয়া মুখ নয়</h3><p>প্রার্থীর আসল ছবি অপরিবর্তিত থাকবে। ডিপফেক, ফেস-সোয়াপ বা বিভ্রান্তিকর সম্পাদনা নয়।</p></div>
+<div class="card"><h3>ব্যয়ের হিসাব</h3><p>বুস্টিং, SMS, কল ও ছাপার খরচ নির্বাচনি ব্যয়ের খাতায় রাখতে হবে।</p></div>
+<div class="card"><h3>কোনো বিজয়ের গ্যারান্টি নয়</h3><p>ভালো প্রচারণা সাহায্য করে, কিন্তু ভোটের ফল ভোটারদের সিদ্ধান্ত। আমরা মিথ্যা প্রতিশ্রুতি দিই না।</p></div>
+</div></div></section>
+
+<section id="faq" style="background:#fff"><div class="wrap">
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>দাম কোথায় জানতে পারব?</summary><p>দাম ও বিস্তারিত ইনবক্সে জানানো হয়। আসন ও প্যাকেজ জানালে সঠিক তথ্য দেওয়া হবে।</p></details>
+<details><summary>আমার আসন খালি আছে কি না কীভাবে বুঝব?</summary><p>ওপরে ইউনিয়নের নাম লিখে আসন যাচাই করুন। সবুজ মানে খালি, হলুদ মানে আলোচনাধীন, কালো মানে বুকড।</p></details>
+<details><summary>আলোচনাধীন আসন কি নেওয়া যাবে?</summary><p>হ্যাঁ, আলোচনাধীন মানে এখনো বুকড নয়। আগে নিশ্চিত করা প্রার্থী অগ্রাধিকার পাবেন।</p></details>
+<details><summary>বুস্টিং কি শুধু আমার ওয়ার্ডেই যাবে?</summary><p>ওয়ার্ডকেন্দ্রিক এলাকা লক্ষ্য করা হয়, তবে Meta-র টার্গেটিং সীমানা হুবহু ধরে না। আমরা এ বিষয়ে বাড়িয়ে বলি না।</p></details>
+<details><summary>প্রতীক পাওয়ার আগে কাজ শুরু করা যাবে?</summary><p>ভিডিও, ছবি ও লেখা আগে তৈরি রাখা যায়। প্রতীক পেলে সেদিনই প্রতীক বসিয়ে প্রকাশ করা যাবে।</p></details>
+<details><summary>আমার প্রতিদ্বন্দ্বীর কাজও কি নেবেন?</summary><p>না। একই আসনে প্রতিদ্বন্দ্বী দুই প্রার্থীর কাজ নেওয়া হয় না।</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<h2 style="color:#fff">ভোট মিডিয়া BD</h2>
+<p>প্রার্থীর প্রচারণা, এখন মোবাইলেই</p>
+<p><a href="https://www.facebook.com/profile.php?id=61597191017726" target="_blank" rel="noopener">Facebook Page</a> • <a href="https://m.me/61597191017726" target="_blank" rel="noopener">Messenger</a> • <a href="https://the-daily-voice.vercel.app" target="_blank" rel="noopener">The Daily Voice</a></p>
+<p><button class="btn ghost" onclick="shareSite()">ওয়েবসাইট শেয়ার করুন</button></p>
+<p><small>এটি একটি বেসরকারি সেবা; নির্বাচন কমিশনের সঙ্গে যুক্ত নয়। তারিখ ও নিয়মের চূড়ান্ত তথ্যের জন্য নির্বাচন কমিশনের বিজ্ঞপ্তি দেখুন।</small></p>
+</div></footer>
+<a class="btn floating" href="https://m.me/61597191017726" target="_blank" rel="noopener">💬 ইনবক্স করুন</a>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const BN=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const UNIONS=[
+["চিনিশপুর","Chinishpur","নরসিংদী সদর","প্রথম ধাপ","২১ জানুয়ারি ২০২৭"],["হাজীপুর","Hajipur","নরসিংদী সদর","প্রথম ধাপ","২১ জানুয়ারি ২০২৭"],["শিলমান্দি","Shilmandi","নরসিংদী সদর","প্রথম ধাপ","২১ জানুয়ারি ২০২৭"],["মেহেরপাড়া","Meherpara","নরসিংদী সদর","প্রথম ধাপ","২১ জানুয়ারি ২০২৭"],["পাঁচদোনা","Panchdona","নরসিংদী সদর","প্রথম ধাপ","২১ জানুয়ারি ২০২৭"],["আমদিয়া","Amdia","নরসিংদী সদর","প্রথম ধাপ","২১ জানুয়ারি ২০২৭"],["নূরালাপুর","Nuralapur","নরসিংদী সদর","প্রথম ধাপ","২১ জানুয়ারি ২০২৭"],["পাইকারচর","Paikarchar","নরসিংদী সদর","প্রথম ধাপ","২১ জানুয়ারি ২০২৭"],["মহিষাশুড়া","Mahishashura","নরসিংদী সদর","প্রথম ধাপ","২১ জানুয়ারি ২০২৭"],["করিমপুর","Karimpur","নরসিংদী সদর","প্রথম ধাপ","২১ জানুয়ারি ২০২৭"],["নজরপুর","Nazarpur","নরসিংদী সদর","প্রথম ধাপ","২১ জানুয়ারি ২০২৭"],["আলোকবালী","Alokbali","নরসিংদী সদর","প্রথম ধাপ","২১ জানুয়ারি ২০২৭"],["চরদিঘলদী","Chardighaldi","নরসিংদী সদর","প্রথম ধাপ","২১ জানুয়ারি ২০২৭"],["কাঠালিয়া","Kathalia","নরসিংদী সদর","প্রথম ধাপ","২১ জানুয়ারি ২০২৭"],
+["জয়নগর","Joynagar","শিবপুর","চতুর্থ ধাপ (সম্ভাব্য)","১৩ মে ২০২৭"],["যোশর","Joshar","শিবপুর","চতুর্থ ধাপ (সম্ভাব্য)","১৩ মে ২০২৭"],["বাঘাব","Baghab","শিবপুর","চতুর্থ ধাপ (সম্ভাব্য)","১৩ মে ২০২৭"],["আয়ুবপুর","Ayubpur","শিবপুর","চতুর্থ ধাপ (সম্ভাব্য)","১৩ মে ২০২৭"],["চক্রধা","Chakradha","শিবপুর","চতুর্থ ধাপ (সম্ভাব্য)","১৩ মে ২০২৭"],["পুটিয়া","Putia","শিবপুর","চতুর্থ ধাপ (সম্ভাব্য)","১৩ মে ২০২৭"],["মাছিমপুর","Machhimpur","শিবপুর","চতুর্থ ধাপ (সম্ভাব্য)","১৩ মে ২০২৭"],["সাধারচর","Sadharchar","শিবপুর","চতুর্থ ধাপ (সম্ভাব্য)","১৩ মে ২০২৭"],["দুলালপুর","Dulalpur","শিবপুর","চতুর্থ ধাপ (সম্ভাব্য)","১৩ মে ২০২৭"],
+["আমলাব","Amlab","বেলাব","তৃতীয় ধাপ (সম্ভাব্য)","২৯ এপ্রিল ২০২৭"],["চরউজিলাব","Char Ujilab","বেলাব","তৃতীয় ধাপ (সম্ভাব্য)","২৯ এপ্রিল ২০২৭"],["বাজনাব","Bajnab","বেলাব","তৃতীয় ধাপ (সম্ভাব্য)","২৯ এপ্রিল ২০২৭"],["বেলাব","Belabo","বেলাব","তৃতীয় ধাপ (সম্ভাব্য)","২৯ এপ্রিল ২০২৭"],["বিন্নাবাইদ","Binnabaid","বেলাব","তৃতীয় ধাপ (সম্ভাব্য)","২৯ এপ্রিল ২০২৭"],["নারায়ণপুর","Narayanpur","বেলাব","তৃতীয় ধাপ (সম্ভাব্য)","২৯ এপ্রিল ২০২৭"],["পাটুলী","Patuli","বেলাব","তৃতীয় ধাপ (সম্ভাব্য)","২৯ এপ্রিল ২০২৭"],["সাল্লাবাদ","Sallabad","বেলাব","তৃতীয় ধাপ (সম্ভাব্য)","২৯ এপ্রিল ২০২৭"]
+].map(a=>({bn:a[0],en:a[1],upazila:a[2],phase:a[3],date:a[4]}));
+/* আসনের অবস্থা বদলাতে এখানে লিখুন: "পুটিয়া|মেম্বার ওয়ার্ড ৫":"আলোচনাধীন" বা "বুকড" */
+const SEAT_STATUS={};
+let selectedUnion=null,selectedSeat=null;
+const $=id=>document.getElementById(id);
+function norm(s){return (s||"").toLowerCase().replace(/[\s\-]/g,"")}
+function findUnions(q){q=norm(q);if(!q)return[];return UNIONS.filter(u=>norm(u.bn).includes(q)||norm(u.en).includes(q)||norm(u.upazila).includes(q))}
+function showSuggestions(){
+ const list=findUnions($("unionSearch").value).slice(0,8),box=$("suggestions");
+ if(!list.length){box.hidden=true;return}
+ box.innerHTML=list.map(u=>`<button type="button" onclick="selectUnion('${u.bn}')"><b>${u.bn} ইউনিয়ন</b> — ${u.upazila}, নরসিংদী <small>(${u.en})</small></button>`).join("");
+ box.hidden=false;
+}
+function seatList(){return["চেয়ারম্যান",...Array.from({length:9},(_,i)=>"মেম্বার ওয়ার্ড "+BN(i+1)),"সংরক্ষিত মহিলা ১–৩","সংরক্ষিত মহিলা ৪–৬","সংরক্ষিত মহিলা ৭–৯"]}
+function selectUnion(name){
+ selectedUnion=UNIONS.find(u=>u.bn===name);selectedSeat=null;$("suggestions").hidden=true;$("unionSearch").value=name;
+ const u=selectedUnion;
+ $("seatResult").innerHTML=`<h3 style="margin:0">${u.bn} ইউনিয়ন, ${u.upazila}</h3><p>${u.phase} • ভোট: ${u.date}<br><small>আসনে চাপ দিলে খোঁজের বার্তা তৈরি হবে।</small></p><div class="seats">`+
+ seatList().map((s,i)=>{const st=SEAT_STATUS[u.bn+"|"+s]||"খালি";const cls=st==="বুকড"?"booked":st==="আলোচনাধীন"?"discussion":"";return`<button type="button" class="seat ${i===0?"wide":""} ${cls}" data-seat="${s}" onclick="selectSeat(this,'${s}')" ${st==="বুকড"?"disabled":""}>${s}<small>${st}</small></button>`}).join("")+"</div>";
+ buildEnquiry();
+}
+function selectSeat(el,seat){document.querySelectorAll(".seat").forEach(x=>x.classList.remove("selected"));el.classList.add("selected");selectedSeat=seat;buildEnquiry();document.getElementById("enquiry").scrollIntoView({behavior:"smooth"})}
+$("unionSearch").addEventListener("input",showSuggestions);
+$("searchBtn").onclick=()=>{const m=findUnions($("unionSearch").value);if(m.length)selectUnion(m[0].bn);else $("seatResult").innerHTML="<p>এই ইউনিয়নটি আমাদের ফোকাস তালিকায় নেই। ইনবক্সে নাম পাঠান, জানিয়ে দেব।</p>"};
+$("unionSearch").addEventListener("keydown",e=>{if(e.key==="Enter")$("searchBtn").click()});
+
+const PACKAGES={
+chairman:[["শুরু প্যাকেজ","ছোট পরিসরে ডিজিটাল শুরু",["১টি পরিচিতি ভিডিও","ডিজিটাল পোস্টার","পেজ সাজানোর সহায়তা"]],["মান প্যাকেজ","নিয়মিত প্রচারণার জন্য",["একাধিক প্রচারণা ভিডিও","ডিজিটাল পোস্টার সেট","ইশতেহার ও প্রোফাইল QR"]],["প্রচার প্যাকেজ","পুরো ইউনিয়নে জোরালো প্রচার",["ভিডিও ও পোস্টার সিরিজ","নির্বাচনী গানের ব্যবস্থা","ওয়ার্ডকেন্দ্রিক বুস্টিং পরিকল্পনা"]],["পূর্ণাঙ্গ প্যাকেজ","সব দায়িত্ব এক জায়গায়",["ভিডিও, পোস্টার, ব্যানার, লিফলেট, ফেস্টুন","গান, SMS ও অটো-কলের ব্যবস্থা","ফেসবুক প্রচারণা ও সংবাদ প্রতিবেদন"]]],
+member:[["শুরু প্যাকেজ","ওয়ার্ডে পরিচিতি গড়তে",["১টি পরিচিতি ভিডিও","ডিজিটাল পোস্টার","ভোটার স্লিপ ডিজাইন"]],["মান প্যাকেজ","নিয়মিত ওয়ার্ড প্রচারণা",["একাধিক ভিডিও ও পোস্টার","ইশতেহার ও প্রোফাইল QR","পেজ সাজানোর সহায়তা"]],["প্রচার প্যাকেজ","ওয়ার্ডজুড়ে পৌঁছাতে",["ভিডিও ও পোস্টার সিরিজ","গানের ব্যবস্থা","ওয়ার্ডকেন্দ্রিক বুস্টিং পরিকল্পনা"]],["পূর্ণাঙ্গ প্যাকেজ","সব দায়িত্ব এক জায়গায়",["ভিডিও, পোস্টার, ব্যানার, লিফলেট, ফেস্টুন","গান, SMS ও অটো-কলের ব্যবস্থা","ফেসবুক প্রচারণা ও সংবাদ প্রতিবেদন"]]],
+reserved:[["শুরু প্যাকেজ","তিন ওয়ার্ডে পরিচিতি",["১টি পরিচিতি ভিডিও","ডিজিটাল পোস্টার","ভোটার স্লিপ ডিজাইন"]],["মান প্যাকেজ","নিয়মিত প্রচারণা",["একাধিক ভিডিও ও পোস্টার","ইশতেহার ও প্রোফাইল QR","পেজ সাজানোর সহায়তা"]],["প্রচার প্যাকেজ","তিন ওয়ার্ডে জোরালো প্রচার",["ভিডিও ও পোস্টার সিরিজ","গানের ব্যবস্থা","এলাকাকেন্দ্রিক বুস্টিং পরিকল্পনা"]],["পূর্ণাঙ্গ প্যাকেজ","সব দায়িত্ব এক জায়গায়",["ভিডিও, পোস্টার, ব্যানার, লিফলেট, ফেস্টুন","গান, SMS ও অটো-কলের ব্যবস্থা","ফেসবুক প্রচারণা ও সংবাদ প্রতিবেদন"]]]
+};
+function renderPackages(post){
+ $("packageGrid").innerHTML=PACKAGES[post].map(p=>`<div class="card"><h3>${p[0]}</h3><p>${p[1]}</p><ul>${p[2].map(x=>"<li>"+x+"</li>").join("")}</ul><p class="price-note">দাম ও বিস্তারিত ইনবক্সে</p><a class="btn teal" target="_blank" rel="noopener" href="https://m.me/61597191017726">ইনবক্সে জানুন</a></div>`).join("");
+ const rows=[["পরিচিতি/প্রচারণা ভিডিও","✓","✓","✓","✓"],["ডিজিটাল পোস্টার","✓","✓","✓","✓"],["ইশতেহার ও QR","—","✓","✓","✓"],["নির্বাচনী গান","—","—","✓","✓"],["বুস্টিং পরিকল্পনা","—","—","✓","✓"],["ব্যানার/লিফলেট/ফেস্টুন","—","—","—","✓"],["SMS/অটো-কল ব্যবস্থা","—","—","—","✓"],["সংবাদ প্রতিবেদন","—","—","—","✓"]];
+ $("compareTable").innerHTML="<tr><th>যা পাচ্ছেন</th><th>শুরু</th><th>মান</th><th>প্রচার</th><th>পূর্ণাঙ্গ</th></tr>"+rows.map(r=>"<tr>"+r.map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("");
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));t.classList.add("active");renderPackages(t.dataset.post)});
+renderPackages("chairman");
+
+function daysTo(id,date){const d=Math.ceil((new Date(date+"T00:00:00+06:00")-new Date())/864e5);$(id).textContent=d>=0?BN(d)+" দিন বাকি":"তারিখ পেরিয়ে গেছে"}
+daysTo("cd1","2027-01-21");daysTo("cd2","2027-04-29");daysTo("cd3","2027-05-13");
+
+function buildEnquiry(){
+ const u=selectedUnion,s=selectedSeat;
+ const lines=["আসসালামু আলাইকুম, ভোট মিডিয়া BD।",
+ u?`ইউনিয়ন: ${u.bn}, ${u.upazila}, নরসিংদী`:"ইউনিয়ন: এখনো বেছে নিইনি",
+ s?`আসন: ${s}`:"আসন: এখনো বেছে নিইনি",
+ "প্যাকেজ: "+$("enqPackage").value];
+ if($("enqName").value)lines.push("নাম: "+$("enqName").value);
+ if($("enqPhone").value)lines.push("মোবাইল: "+$("enqPhone").value);
+ if($("enqMsg").value)lines.push("বার্তা: "+$("enqMsg").value);
+ lines.push("দাম ও বিস্তারিত জানতে চাই।");
+ $("enqOut").textContent=lines.join("\n");
+}
+["enqName","enqPhone","enqPackage","enqMsg"].forEach(id=>$(id).addEventListener("input",buildEnquiry));
+function copyEnquiry(){navigator.clipboard&&navigator.clipboard.writeText($("enqOut").textContent);alert("বার্তা কপি হয়েছে। Messenger-এ পেস্ট করে পাঠান।")}
+function shareSite(){if(navigator.share)navigator.share({title:"ভোট মিডিয়া BD",text:"প্রার্থীর প্রচারণা, এখন মোবাইলেই",url:location.href});else{navigator.clipboard&&navigator.clipboard.writeText(location.href);alert("লিংক কপি হয়েছে।")}}
+
+let expenses=JSON.parse(localStorage.getItem("vmbd-expenses")||"[]");
+function renderExpenses(){const total=expenses.reduce((a,e)=>a+e.amt,0);$("expOut").textContent=expenses.length?expenses.map(e=>e.name+": ৳"+BN(e.amt.toLocaleString("en-IN"))).join("\n")+"\nমোট: ৳"+BN(total.toLocaleString("en-IN")):"এখনো খরচ যোগ হয়নি।"}
+function addExpense(){const name=$("expName").value.trim(),amt=Number($("expAmt").value);if(!name||!(amt>0))return alert("বিবরণ ও টাকার পরিমাণ লিখুন।");expenses.push({name,amt});localStorage.setItem("vmbd-expenses",JSON.stringify(expenses));$("expName").value="";$("expAmt").value="";renderExpenses()}
+renderExpenses();
+function makeSlip(){$("slipOut").textContent=`ভোটার স্লিপ\nপ্রার্থী: ${$("slipName").value||"—"}\nমার্কা: ${$("slipSymbol").value||"—"}\nকেন্দ্র: ${$("slipCenter").value||"—"}\nভোটার নম্বর: ${$("slipNo").value||"—"}`}
+function voteCalc(){const total=Number($("voteTotal").value),turn=Number($("voteTurn").value),rivals=Math.max(1,Number($("voteRivals").value));if(!(total>0))return alert("মোট ভোটার লিখুন।");const cast=Math.round(total*turn/100),share=Math.ceil(cast/(rivals+1))+1;$("voteOut").textContent=`সম্ভাব্য ভোট পড়বে: ${BN(cast.toLocaleString("en-IN"))}\nসমান ভাগ হলে এগিয়ে থাকতে আনুমানিক লাগতে পারে: ${BN(share.toLocaleString("en-IN"))} ভোট\nএটি শুধু হিসাবের ধারণা, ফলের গ্যারান্টি নয়।`}
+function makeSlogan(){const n=$("sloganName").value||"আপনার প্রার্থী",s=$("sloganSymbol").value||"আপনার মার্কা",a=$("sloganArea").value||"আমাদের এলাকা";$("sloganOut").textContent=`${a}র উন্নয়নে, ${n}কে ${s} মার্কায় ভোট দিন।\nকথা নয়, কাজে বিশ্বাস—${n}।\nআপনার ভোট, ${a}র আগামী।`}
+function makeQR(){const t=$("qrText").value.trim();if(!t)return alert("লিংক বা লেখা দিন।");$("qrOut").innerHTML="";new QRCode($("qrOut"),{text:t,width:180,height:180})}
+function makePlan(){const v=$("planDate").value;if(!v)return alert("ভোটের তারিখ বেছে নিন।");const d=new Date(v);const fmt=x=>x.toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"});const before=n=>{const x=new Date(d);x.setDate(x.getDate()-n);return fmt(x)};$("planOut").textContent=`${before(30)}: ভিডিও, পোস্টার ও ইশতেহার তৈরি\n${before(21)}: পেজ সাজানো ও পরিচিতি প্রচার\n${before(14)}: গান ও গণসংযোগ ভিডিও\n${before(7)}: ওয়ার্ডভিত্তিক প্রচার জোরদার\n${before(2)}: শেষ বার্তা ও ভোটকেন্দ্রের তথ্য\n${fmt(d)}: ভোটের দিন`}
+function makeInfoSheet(){$("infoOut").textContent=`সোশ্যাল মিডিয়া তথ্যপত্র\nপ্রার্থীর নাম: ${$("infoName").value||"—"}\nপেজ/অ্যাকাউন্ট: ${$("infoPage").value||"—"}\nই-মেইল: ${$("infoEmail").value||"—"}\nতারিখ: ${new Date().toLocaleDateString("bn-BD")}\n\nরিটার্নিং অফিসারের কাছে জমা দেওয়ার আগে তথ্য যাচাই করুন।`}
+
+const map=L.map("map",{scrollWheelZoom:false}).setView([24.03,90.78],10);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:18}).addTo(map);
+[["নরসিংদী সদর",23.924,90.719,"চিনিশপুর"],["শিবপুর",24.017,90.733,"পুটিয়া"],["বেলাব",24.117,90.867,"বেলাব"],["পুটিয়া ইউনিয়ন (আনুমানিক)",24.03,90.79,"পুটিয়া"]].forEach(p=>{
+ L.circle([p[1],p[2]],{radius:4500,color:"#0b5c57",fillColor:"#f5c542",fillOpacity:.18}).addTo(map);
+ L.marker([p[1],p[2]]).addTo(map).bindPopup(`<b>${p[0]}</b><br>নরসিংদী<br><button onclick="selectUnion('${p[3]}');document.getElementById('seat').scrollIntoView({behavior:'smooth'})">আসন যাচাই খুলুন</button>`);
+});
+selectUnion("পুটিয়া");
+</script>
+</body>
+</html>
